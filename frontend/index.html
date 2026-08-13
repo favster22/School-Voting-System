@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — School Online Voting System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-screen">
+  <div class="ballot-card">
+    <div class="seal-badge">SOVS</div>
+    <h1 class="auth-title">Sign In to Vote</h1>
+    <p class="auth-subtitle">Use the index number you registered with</p>
+
+    <div class="form-error" id="formError"></div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="index_number">Index Number</label>
+        <input type="text" id="index_number" name="index_number" placeholder="e.g. UEB11044492" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn" id="submitBtn">Sign In</button>
+    </form>
+
+    <p class="switch-link">New here? <a href="signup.html">Create an account</a></p>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+  // If already logged in, skip straight to the right page.
+  (function redirectIfLoggedIn() {
+    const user = Session.getUser();
+    if (Session.isLoggedIn() && user) {
+      window.location.href = user.role === 'management' ? 'admin.html' : 'vote.html';
+    }
+  })();
+
+  const form = document.getElementById('loginForm');
+  const errorBox = document.getElementById('formError');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.classList.remove('visible');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in…';
+
+    try {
+      const index_number = document.getElementById('index_number').value.trim();
+      const password = document.getElementById('password').value;
+      const data = await apiRequest('/api/auth/login', {
+        method: 'POST',
+        body: { index_number, password },
+      });
+      Session.save(data.token, data.user);
+      window.location.href = data.user.role === 'management' ? 'admin.html' : 'vote.html';
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.classList.add('visible');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Sign In';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Election Dashboard — School Online Voting System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <div class="masthead-title">School Online Voting System</div>
+      <div class="masthead-sub">Electoral Management Dashboard</div>
+    </div>
+    <div class="masthead-user">
+      <span id="userLabel"></span>
+      <a class="logout-link" onclick="logout()">Log out</a>
+    </div>
+  </div>
+</header>
+
+<div class="page-body wrap">
+  <h1 class="section-heading">Live Results</h1>
+  <p class="section-note">Visible to electoral management only. Figures update as votes are cast.</p>
+
+  <div class="stat-row" id="statRow">
+    <div class="stat-card"><div class="stat-number">—</div><div class="stat-label">Total votes cast</div></div>
+    <div class="stat-card warn"><div class="stat-number">—</div><div class="stat-label">Votes rejected</div></div>
+    <div class="stat-card" style="background:var(--ink-soft)"><div class="stat-number">—</div><div class="stat-label">Registered voters</div></div>
+  </div>
+
+  <div id="resultsContainer"><p class="empty-note">Loading results…</p></div>
+
+  <h1 class="section-heading" style="margin-top:44px;">Rejection Log</h1>
+  <p class="section-note">Recent attempts that were blocked (duplicate votes, exceeded change limit, invalid selections).</p>
+  <div class="rejections-list" id="rejectionsList">
+    <div>Loading…</div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

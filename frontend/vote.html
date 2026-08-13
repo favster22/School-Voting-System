@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cast Your Vote — School Online Voting System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <div class="masthead-title">School Online Voting System</div>
+      <div class="masthead-sub">Official Student Ballot</div>
+    </div>
+    <div class="masthead-user">
+      <span id="userLabel"></span>
+      <a class="logout-link" onclick="logout()">Log out</a>
+    </div>
+  </div>
+</header>
+
+<div class="page-body wrap">
+  <h1 class="section-heading">Your Ballot</h1>
+  <p class="section-note">
+    Vote once per category below. If you select the wrong candidate by mistake, you may change your
+    vote <strong>one time</strong> per category — after that, your selection is final.
+  </p>
+
+  <div id="categoriesContainer">
+    <p class="empty-note">Loading categories…</p>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/vote.js"></script>
+</body>
+</html>

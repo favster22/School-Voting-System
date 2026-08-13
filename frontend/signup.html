@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — School Online Voting System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-screen">
+  <div class="ballot-card">
+    <div class="seal-badge">SOVS</div>
+    <h1 class="auth-title">Register to Vote</h1>
+    <p class="auth-subtitle">One account per student index number</p>
+
+    <div class="form-error" id="formError"></div>
+
+    <form id="signupForm">
+      <div class="field">
+        <label for="full_name">Full Name</label>
+        <input type="text" id="full_name" name="full_name" placeholder="e.g. Ama Boateng" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="index_number">Index Number</label>
+        <input type="text" id="index_number" name="index_number" placeholder="e.g. UEB11044492" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="Name Of Institution">Name Of Institution</label>
+        <input type="Name Of Institution" id="Name Of Institution" name="Name Of Institution" placeholder="e.g. UENR" autocomplete="Name Of Institution">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="confirm_password">Confirm Password</label>
+        <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required minlength="6" autocomplete="new-password">
+      </div>
+      <button type="submit" class="btn" id="submitBtn">Create Account</button>
+    </form>
+
+    <p class="switch-link">Already registered? <a href="index.html">Sign in</a></p>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+  const form = document.getElementById('signupForm');
+  const errorBox = document.getElementById('formError');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.classList.remove('visible');
+
+    const password = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm_password').value;
+    if (password !== confirm) {
+      errorBox.textContent = 'Passwords do not match.';
+      errorBox.classList.add('visible');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Creating account…';
+
+    try {
+      const full_name = document.getElementById('full_name').value.trim();
+      const index_number = document.getElementById('index_number').value.trim();
+      const data = await apiRequest('/api/auth/signup', {
+        method: 'POST',
+        body: { full_name, index_number, password },
+      });
+      Session.save(data.token, data.user);
+      window.location.href = 'vote.html';
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.classList.add('visible');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Create Account';
+    }
+  });
+</script>
+</body>
+</html>
